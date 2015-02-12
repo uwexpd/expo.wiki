@@ -6,8 +6,8 @@ Based on: https://github.com/uwexpd/expo/wiki/Connecting-rails-to-UWSDB
 * unixODBC
 * freetds
 * guntls
-* * libgcrypt
-* * libgpg-error
+   * libgcrypt
+   * libgpg-error
 * ruby-odbc
 * htmldoc
 * ImageMagick
