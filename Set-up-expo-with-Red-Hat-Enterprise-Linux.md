@@ -1,6 +1,8 @@
-http://staff.washington.edu/mharris2/rails/uwsdb.html
+Based on: https://github.com/uwexpd/expo/wiki/Connecting-rails-to-UWSDB
 
-**Installed software**
+**Installed software** 
+Path: /usr/local/src
+
 * freetds
 * guntls
 * libgcrypt
@@ -10,3 +12,4 @@ http://staff.washington.edu/mharris2/rails/uwsdb.html
 * ImageMagick
 * pdftk
 * tetex
+* texlive-latex.x86_64 => for abstract pdf
