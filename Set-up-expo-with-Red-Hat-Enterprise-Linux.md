@@ -3,10 +3,11 @@ Based on: https://github.com/uwexpd/expo/wiki/Connecting-rails-to-UWSDB
 **Installed software** 
   (path: /usr/local/src)
 
+* unixODBC
 * freetds
 * guntls
-* libgcrypt
-* libgpg
+* * libgcrypt
+* * libgpg-error
 * ruby-odbc
 * htmldoc
 * ImageMagick
