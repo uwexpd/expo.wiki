@@ -15,7 +15,7 @@ path: /usr/local/src
 
 ***
 
-* ImageMagick (path: /usr/include)
+* ImageMagick
 * pdftk
 * tetex
 * texlive-latex.x86_64 => for abstract pdf
