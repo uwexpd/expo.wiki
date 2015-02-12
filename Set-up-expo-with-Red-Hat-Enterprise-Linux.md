@@ -2,6 +2,8 @@ Based on: https://github.com/uwexpd/expo/wiki/Connecting-rails-to-UWSDB
 
 **Installed software** 
 
+***
+
 path: /usr/local/src
 
 * freetds
@@ -13,7 +15,7 @@ path: /usr/local/src
 
 ***
 
-* ImageMagick
+* ImageMagick (path: /usr/include)
 * pdftk
 * tetex
 * texlive-latex.x86_64 => for abstract pdf
