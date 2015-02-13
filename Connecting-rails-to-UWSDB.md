@@ -42,7 +42,7 @@ There are a few dependencies to take care of first...
     cd libgpg*
     ./configure
     make
-    make install`
+    make install
 
 **Install Libgcrypt, which is needed for GnuTLS**
 
