@@ -1,6 +1,6 @@
 # Connecting Rails to UWSDB 
 
-Created by: Matt Harris (Jan 2009). Updated by: Josh Lin (Feb 2012)
+Created by: Matt Harris (Jan 2009). Updated by: Josh Lin (Feb 2015)
 
 This page details the steps I took to configure my Ruby on Rails application to connect to the UWSDB. Connecting to the UWSDB using linux is tricky enough, but doing it through Rails adds its own difficulties. I'm providing this as a reference to anyone else who is trying to do the same thing. As always, your mileage may vary...
 
