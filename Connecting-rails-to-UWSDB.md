@@ -104,6 +104,7 @@ Add to the end:
     tds version = 8.0
     encryption = required
     text size = 64512
+    use ntlmv2 = yes
 
 **Test FreeTDS**
 
