@@ -64,7 +64,7 @@ There are a few dependencies to take care of first...
 
 ##  3. Build and Compile FreeTDS
 
-    wget ftp://ftp.ibiblio.org/pub/Linux/ALPHA/freetds/stable/freetds-stable.tgz
+    wget ftp://mirrors.ibiblio.org/freetds/stable/freetds-stable.tgz
     tar -xvzpf freetds-stable.tgz
     cd freetds*
     ./configure \
