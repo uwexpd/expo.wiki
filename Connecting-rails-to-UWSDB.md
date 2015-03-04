@@ -31,7 +31,9 @@ The following instructions are essentially a combination of the two, with change
 ##  2. Install GnuTLS
 
 There are a few dependencies to take care of first...
+
 **Install nettle, which is needed for GnuTLS**
+
 source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/nettle.html
 
     wget ftp://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
@@ -60,14 +62,16 @@ source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/nettle.html
     make install
 
 **Install GnuTLS**
-source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/gnutls.html
 
-* Make sure install gmp.x86_64 and gmp-devel.x86_64.
-* Run the command to be able to find nettle when configure GnuTLS
+source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/gnutls.html.
+
+Make sure install gmp.x86_64 and gmp-devel.x86_64.
+
+Run the command below to be able to find nettle when configure GnuTLS:
 
     export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/
 
-* Start to configure
+Install:
 
     wget ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
     tar -xpvf gnutls-3.3.12.tar.xz
@@ -96,15 +100,17 @@ source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/gnutls.html
 
     $ tsql -C
 
-                        Version: freetds v0.82
-            freetds.conf directory: /usr/local/etc
-    MS db-lib source compatibility: yes
-       Sybase binary compatibility: yes
-                     Thread safety: yes
-                     iconv library: yes
-                       TDS version: 8.0
-                             iODBC: no
-                          unixodbc: yes
+                            Version: freetds v0.91
+             freetds.conf directory: /usr/local/etc
+     MS db-lib source compatibility: yes
+        Sybase binary compatibility: yes
+                      Thread safety: yes
+                      iconv library: yes
+                        TDS version: 5.0
+                              iODBC: no
+                           unixodbc: yes
+              SSPI "trusted" logins: no
+                           Kerberos: yes
 
 **Configure FreeTDS**
 
