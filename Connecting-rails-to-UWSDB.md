@@ -1,13 +1,10 @@
 # Connecting Rails to UWSDB 
 
-Created by: Matt Harris (Jan 2009). Updated by: Josh Lin (Feb 2015)
+Created by: Matt Harris (Jan 2009). Updated by: Josh Lin (Mar 2015)
 
 This page details the steps I took to configure my Ruby on Rails application to connect to the UWSDB. Connecting to the UWSDB using linux is tricky enough, but doing it through Rails adds its own difficulties. I'm providing this as a reference to anyone else who is trying to do the same thing. As always, your mileage may vary...
 
-Much of this process was based on
-
-* http://legacy.not404.com/book/export/html/9
-* http://www.cs.washington.edu/~rose/Linux2UWSDB.html
+Much of this process was based on http://www.cs.washington.edu/~rose/Linux2UWSDB.html.
 
 The following instructions are essentially a combination of the two, with changes for updated versions of packages and a few minor tweaks here and there for making things work with UWSDB.
 
@@ -23,8 +20,8 @@ The following instructions are essentially a combination of the two, with change
 
     $ sudo yum install unixODBC unixODBC-devel
 
-    Installed: unixODBC-devel.i386 0:2.2.11-7.1
-    Dependency Installed: unixODBC.i386 0:2.2.11-7.1
+    Installed: unixODBC-devel.x86_64 0:2.2.14-14.el6  
+    Already Installed: unixODBC-2.2.14-14.el6.x86_64
 
 **Create /etc/profile.d/odbc.sh**
 
@@ -34,29 +31,46 @@ The following instructions are essentially a combination of the two, with change
 ##  2. Install GnuTLS
 
 There are a few dependencies to take care of first...
+**Install nettle, which is needed for GnuTLS**
+source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/nettle.html
+
+    wget ftp://ftp.gnu.org/gnu/nettle/nettle-2.7.1.tar.gz
+    tar -zxvf nettle-2.7.1.tar.gz
+    cd nettle*
+    ./configure --prefix=/usr LDFLAGS="-L/usr/lib64"
+    make
+    make install
 
 **Install libgpg-error, which is needed for libgcrypt**
 
-    wget ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-1.6.tar.bz2
-    tar -jxvf libgpg-error-1.6.tar.bz2
+    wget ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-1.18.tar.bz2
+    tar -jxvf libgpg-error-1.18.tar.bz2
     cd libgpg*
-    ./configure
+    ./configure --prefix=/usr/ LDFLAGS="-L/usr/local/lib"
     make
     make install
 
 **Install Libgcrypt, which is needed for GnuTLS**
 
-    wget ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-1.4.3.tar.gz
-    tar -xvzpf libgcrypt-1.4.3.tar.gz 
+    wget ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-1.6.2.tar.bz2
+    tar -jxvf libgcrypt-1.6.2.tar.bz2 
     cd libgcrypt*
-    ./configure
+    ./configure --prefix=/usr/ LDFLAGS="-L/usr/local/lib"
     make
     make install
 
 **Install GnuTLS**
+source: http://www.linuxfromscratch.org/blfs/view/svn/postlfs/gnutls.html
 
-    wget ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-2.6.3.tar.bz2
-    tar -jxvf gnutls-2.6.3.tar.bz2
+* Make sure install gmp.x86_64 and gmp-devel.x86_64.
+* Run the command to be able to find nettle when configure GnuTLS
+
+    export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig/
+
+* Start to configure
+
+    wget ftp://ftp.gnutls.org/gcrypt/gnutls/v3.3/gnutls-3.3.12.tar.xz
+    tar -xpvf gnutls-3.3.12.tar.xz
     cd gnutls*
     ./configure
     make
