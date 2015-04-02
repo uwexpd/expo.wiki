@@ -173,7 +173,7 @@ You should see this if all goes well:
 
 ##  5. Make it work with Ruby
 
-**Build and compile Ruby-ODBC**
+**Build and compile Ruby-ODBC => Use updated way below** 
 
     wget http://www.ch-werner.de/rubyodbc/ruby-odbc-0.9995.tar.gz
     tar -xvzpf ruby-odbc*gz
@@ -181,6 +181,11 @@ You should see this if all goes well:
     ruby extconf.rb
     make
     make install
+
+UPDATE: Change to use ruby gem and simply add in the Gemfile:
+
+    gem "ruby-odbc"
+
 
 **Test the Ruby-ODBC Module**
 
