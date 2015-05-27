@@ -118,9 +118,9 @@ Install:
 
 Add to the end:
 
-    [SDBSQLC1DB1]
-    host = sdbsqlc1db1.admin.washington.edu
-    port = 1433
+    [IT-SQLC3DB1]
+    host = IT-SQLC3DB1.s.uw.edu
+    port = 50101
     tds version = 8.0
     encryption = required
     text size = 64512
@@ -128,7 +128,7 @@ Add to the end:
 
 **Test FreeTDS**
 
-    $ tsql -S SDBSQLC1DB1 -U "<domain>\<username>"
+    $ tsql -S IT-SQLC3DB1 -U "<domain>\<username>"
 (You should get a "1>" prompt if all went well)
 
 At this point, you should be able to execute queries on UWSDB from within tsql!
@@ -139,10 +139,10 @@ At this point, you should be able to execute queries on UWSDB from within tsql!
 
 vi /etc/odbc.ini, and add:
 
-    [UWSDBDSN1]
+    [UWSDBDSN2]
     Driver          = FreeTDS
     Description     = UWSDB ODBC Connection via FreeTDS
-    Servername      = SDBSQLC1DB1
+    Servername      = IT-SQLC3DB1
     TDS Version     = 8.0
     Database        = uwsdb
     
@@ -155,7 +155,7 @@ vi /etc/odbcinst.ini, and add:
 
 **Test UnixODBC over FreeTDS**
 
-    $ isql UWSDBDSN1 -v '<DOMAIN>\<username>' <password>
+    $ isql UWSDBDSN2 -v '<DOMAIN>\<username>' <password>
 
 (Note: If your password has any reserved characters like '$', be sure escape them on the command line with a backslash.)
 
